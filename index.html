@@ -17,12 +17,12 @@
                 <li><a href="#contact">Contact</a></li>
                 <li><button id="loginBtn" class="btn primary-btn" style="padding: 8px 24px; margin-left: 10px;">Login</button></li>
                 <li>
-                    <button id="adminBtn" class="btn" style="display: none; padding: 8px 20px; margin-left: 10px; background: var(--primary); color: white; border: 2px solid var(--primary); border-radius: 50px;">
+                    <button id="adminBtn" class="btn" style="display: none; padding: 8px 20px; margin-left: 10px; background: var(--primary); color: white; border: 2px solid var(--primary); border-radius: 6px;">
                         ⚙️ Admin
                     </button>
                 </li>
                 <li>
-                    <button id="profileBtn" class="btn" style="display: none; padding: 8px 20px; margin-left: 10px; background: transparent; color: var(--primary); border: 2px solid var(--primary); align-items: center; gap: 8px; border-radius: 50px;">
+                    <button id="profileBtn" class="btn" style="display: none; padding: 8px 20px; margin-left: 10px; background: transparent; color: var(--primary); border: 2px solid var(--primary); align-items: center;">
                         👤 <span id="profileNameDisplay">Account</span>
                     </button>
                 </li>
@@ -41,7 +41,8 @@
             <h1>padma home food</h1>
             <p>Discover the best food & drinks</p>
             
-            <div class="hero-search" style="display: flex; max-width: 768px; margin: 30px auto; background: white; border-radius: 8px; padding: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%;">
+            <!-- Removed inline width styles and moved to CSS for responsive behavior -->
+            <div class="hero-search">
                 <div style="display: flex; align-items: center; padding: 0 10px; border-right: 1px solid #ccc; color: #666;">
                     <span style="font-size: 1.2rem; margin-right: 5px;">📍</span>
                     <input type="text" placeholder="Home Town" disabled style="border: none; padding: 10px; outline: none; background: transparent; width: 120px; font-size: 1rem;">
@@ -98,7 +99,7 @@
                 <!-- Admin items injected here -->
             </div>
             
-            <button id="addMenuItemBtn" class="btn" style="width: 100%; border: 2px dashed #ccc; background: transparent; color: #666; padding: 15px; border-radius: 8px; margin-bottom: 30px;">+ Add New Menu Item</button>
+            <button id="addMenuItemBtn" class="btn" style="width: 100%; border: 2px dashed #ccc; background: transparent; color: #666; padding: 15px; border-radius: 8px; margin-bottom: 30px;">+ Add New Item</button>
 
             <h3 style="margin-bottom: 15px; border-top: 1px solid #ddd; padding-top: 20px;">Recent Orders</h3>
             <div id="adminOrdersContainer" style="max-height: 300px; overflow-y: auto;">
@@ -140,7 +141,7 @@
             <h2 style="font-size: 1.8rem; margin-bottom: 24px; color: var(--text-main); font-weight: 500; text-align: left;">Login</h2>
             
             <!-- Google Login -->
-            <button id="googleLoginBtn" class="btn full-width google-btn" style="background: white; border: 1px solid var(--border); color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.05rem; padding: 14px; border-radius: 8px; font-weight: 400; cursor: pointer; transition: background 0.2s;">
+            <button id="googleLoginBtn" class="btn full-width google-btn" style="background: white; border: 1px solid var(--border); color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px;">
                 <svg width="24" height="24" viewBox="0 0 24 24">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -150,7 +151,7 @@
                 Continue with Google
             </button>
             <p style="text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-top: 25px; line-height: 1.5;">
-                By continuing, you agree to our <a href="#" style="color: var(--text-main); text-decoration: none;">Terms of Service</a> & <a href="#" style="color: var(--text-main); text-decoration: none;">Privacy Policy</a>
+                By continuing, you agree to our <a href="#" style="color: var(--text-main); text-decoration: none;">Terms of Service</a> & <a href="#" style="color: var(--text-main); text-decoration: none;">Privacy Policy</a>.
             </p>
         </div>
     </div>
@@ -221,4 +222,3 @@
     <script type="module" src="script.js"></script>
 </body>
 </html>
-
