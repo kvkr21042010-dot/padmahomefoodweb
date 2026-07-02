@@ -745,6 +745,7 @@ footer span {
     transform: translateY(-2px);
 }
 
+
 /* --- Appended responsive fixes for hero search and bottom cart bar --- */
 
 /* Responsive fixes for hero search and bottom cart bar */
@@ -870,4 +871,138 @@ footer span {
   .menu-grid {
     gap: 16px;
   }
+}
+
+
+/* --- UI polish & animations (appended) --- */
+
+/* UI polish & animations */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Make images responsive */
+img, .menu-card-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Improved typography scaling for hero */
+.hero-content h1 {
+  font-size: clamp(2.4rem, 7.5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 1rem;
+  transform-origin: center;
+}
+
+.hero-content p {
+  font-size: clamp(1rem, 2.6vw, 2.2rem);
+  margin-bottom: 1.5rem;
+  opacity: 0.95;
+}
+
+/* Subtle entrance for hero elements */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.hero-content h1, .hero-content p, .hero-search {
+  animation: fadeInUp 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.hero-search { animation-delay: 120ms; }
+.hero-content p { animation-delay: 80ms; }
+
+/* Card hover and focus improvements */
+.menu-card {
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 260ms cubic-bezier(0.2, 0.9, 0.3, 1), border-color 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: transform;
+}
+.menu-card:hover, .menu-card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(20,20,20,0.08);
+  border-color: rgba(0,0,0,0.06);
+}
+.menu-card-img { transition: transform 420ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.menu-card:hover .menu-card-img { transform: scale(1.06); }
+
+/* Buttons: subtle lift, active tap feedback */
+.btn {
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 180ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 160ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.btn:active { transform: translateY(1px) scale(0.998); }
+.btn:focus {
+  outline: 3px solid rgba(226,55,68,0.12);
+  outline-offset: 2px;
+}
+
+.primary-btn {
+  box-shadow: 0 6px 18px rgba(226,55,68,0.12);
+}
+.primary-btn:hover { transform: translateY(-3px); }
+
+/* Inputs: focus states and placeholder clarity */
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(226,55,68,0.06);
+  border-color: var(--primary);
+}
+input::placeholder, textarea::placeholder { color: #bdbdbd; }
+
+/* Modal animations: scale + slide */
+.modal .modal-content {
+  transition: transform 360ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  transform: translateY(12px) scale(0.985);
+  opacity: 0;
+}
+.modal.active .modal-content {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Backdrop subtle blur + fade */
+.modal { transition: background-color 300ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 300ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.modal.active { background-color: rgba(0,0,0,0.48); }
+
+/* Hero search micro-interactions */
+.hero-search input#heroSearchInput { transition: width 260ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 180ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.hero-search input#heroSearchInput:focus { background-color: rgba(0,0,0,0.02); }
+.hero-search button { transition: transform 200ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 160ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.hero-search button:hover { transform: translateY(-2px); }
+
+/* Bottom bar: nicer entrance and accessibility */
+.bottom-cart-bar {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bottom-cart-bar.active { box-shadow: 0 -18px 40px rgba(0,0,0,0.08); }
+
+/* Make bottom bar content balanced on very small screens */
+@media (max-width: 420px) {
+  .bottom-cart-content { flex-direction: column; gap: 8px; align-items: stretch; }
+  .bottom-cart-btn { width: 100%; max-width: none; }
+  .bottom-cart-info { text-align: center; }
+}
+
+/* Improve spacing and visual rhythm */
+.container { padding-left: 18px; padding-right: 18px; }
+
+/* Ensure no accidental overflow from long words */
+* { word-break: break-word; }
+
+/* Minor utility classes for polished UI */
+.text-muted { color: var(--text-muted); }
+.shadow-soft { box-shadow: 0 8px 30px rgba(12,12,12,0.06); }
+
+/* Ensure interactive elements have cursor pointer */
+button, a[role="button"] { cursor: pointer; }
+
+/* Ensure hero search and bottom bar don't collide with fixed navbar */
+@media (min-width: 900px) {
+  .hero { padding-top: 40px; }
+}
+
+/* Small tweak: slightly reduce heavy shadows on very small devices */
+@media (max-width: 480px) {
+  .menu-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); transform: translateY(-4px); }
+  .hero-content h1 { font-size: 2.2rem; }
 }
