@@ -745,3 +745,129 @@ footer span {
     transform: translateY(-2px);
 }
 
+/* --- Appended responsive fixes for hero search and bottom cart bar --- */
+
+/* Responsive fixes for hero search and bottom cart bar */
+
+/* Make hero search fully responsive and prevent overflow */
+.hero-search {
+  display: flex;
+  width: 100%;
+  max-width: 768px; /* keep intended max */
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  gap: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Ensure flex children can shrink (prevents overflow) */
+.hero-search,
+.hero-search > div,
+.hero-search input,
+.hero-search button,
+.menu-controls,
+.menu-controls * {
+  min-width: 0;
+}
+
+/* Location field: fixed small width on larger screens, hides on very small */
+.hero-search input[disabled] {
+  flex: 0 0 120px;
+  max-width: 120px;
+}
+
+/* Main search input grows but can shrink properly */
+.hero-search input#heroSearchInput,
+.hero-search input[type="text"] {
+  flex: 1 1 auto;
+  border: none;
+  padding: 10px;
+  outline: none;
+  background: transparent;
+  font-size: 1.05rem;
+  color: #333;
+  box-sizing: border-box;
+}
+
+/* Search button shouldn't force overflow */
+.hero-search button {
+  flex: 0 0 auto;
+  margin-left: 8px;
+}
+
+/* Bottom cart bar: keep inside viewport and respect container padding */
+.bottom-cart-bar {
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  padding: 12px 16px;
+}
+
+/* Use the repo container as the centered max-width wrapper */
+.bottom-cart-bar .container {
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+/* Layout inside bottom bar */
+.bottom-cart-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Allow info to truncate instead of forcing overflow */
+.bottom-cart-info {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.05rem;
+}
+
+/* Prevent the button from forcing the bar wider */
+.bottom-cart-btn {
+  flex-shrink: 0;
+  max-width: 48%;
+  box-sizing: border-box;
+}
+
+/* Small-screen adjustments */
+@media (max-width: 480px) {
+  .hero-search {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  /* Hide the small location column on very narrow screens to save space */
+  .hero-search input[disabled] {
+    display: none;
+  }
+
+  .hero-search button {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+
+  .bottom-cart-info {
+    font-size: 0.95rem;
+  }
+
+  .bottom-cart-btn {
+    max-width: 40%;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+
+  .menu-grid {
+    gap: 16px;
+  }
+}
