@@ -1,0 +1,12 @@
+{
+  "firestore": [
+    {
+      "database": "(default)",
+      "rules": "firestore.rules"
+    },
+    {
+      "database": "ai-studio-padmahomefood-a6d2014c-b926-4ebc-840c-6d3138f3fd45",
+      "rules": "firestore.rules"
+    }
+  ]
+}

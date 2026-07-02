@@ -1,0 +1,6 @@
+{
+  "name": "Padma Home Food",
+  "description": "A modern, static restaurant ordering website designed to run completely serverless on GitHub Pages, utilizing Google Sheets as a backend database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

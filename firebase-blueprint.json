@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "User": {
+      "name": "string",
+      "phone": "string",
+      "address": "string"
+    },
+    "MenuItem": {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "price": "number",
+      "category": "string",
+      "image": "string"
+    }
+  },
+  "firestore": {
+    "users/{userId}": "User",
+    "menuItems/{itemId}": "MenuItem"
+  }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padma Home Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">Padma Home Food</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button id="loginBtn" class="btn primary-btn" style="padding: 8px 24px; margin-left: 10px;">Login</button></li>
+                <li>
+                    <button id="adminBtn" class="btn" style="display: none; padding: 8px 20px; margin-left: 10px; background: var(--primary); color: white; border: 2px solid var(--primary); border-radius: 50px;">
+                        ⚙️ Admin
+                    </button>
+                </li>
+                <li>
+                    <button id="profileBtn" class="btn" style="display: none; padding: 8px 20px; margin-left: 10px; background: transparent; color: var(--primary); border: 2px solid var(--primary); align-items: center; gap: 8px; border-radius: 50px;">
+                        👤 <span id="profileNameDisplay">Account</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <h1>padma home food</h1>
+            <p>Discover the best food & drinks</p>
+            
+            <div class="hero-search" style="display: flex; max-width: 768px; margin: 30px auto; background: white; border-radius: 8px; padding: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%;">
+                <div style="display: flex; align-items: center; padding: 0 10px; border-right: 1px solid #ccc; color: #666;">
+                    <span style="font-size: 1.2rem; margin-right: 5px;">📍</span>
+                    <input type="text" placeholder="Home Town" disabled style="border: none; padding: 10px; outline: none; background: transparent; width: 120px; font-size: 1rem;">
+                </div>
+                <div style="display: flex; align-items: center; flex: 1; padding: 0 10px;">
+                    <span style="font-size: 1.2rem; color: #888; margin-right: 10px;">🔍</span>
+                    <input type="text" id="heroSearchInput" placeholder="Search for restaurant, cuisine or a dish" style="flex: 1; border: none; padding: 10px; outline: none; font-size: 1.1rem; color: #333;">
+                    <button id="heroSearchBtn" class="btn primary-btn" style="border-radius: 6px; padding: 10px 20px; font-size: 1rem;">Search</button>
+                </div>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2>Our Menu</h2>
+            <div class="menu-controls">
+                <input type="text" id="searchInput" placeholder="Search menu...">
+                <div class="categories" id="categoryFilters">
+                    <button class="filter-btn active" data-category="All">All</button>
+                    <!-- Categories will be injected here via JS -->
+                </div>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p>Visit us to pick up your delicious meal!</p>
+            <p>📍 Shiva sai enclave, nagaram</p>
+            <p>📞 +91 9666817773</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Padma Home Food. All rights reserved.</p>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content" style="max-width: 800px; padding: 30px;">
+            <span class="close-modal" id="closeAdmin">&times;</span>
+            <h3 style="margin-bottom: 20px;">Manage Menu Items</h3>
+            <p style="margin-bottom: 15px; color: var(--text-light); font-size: 0.9rem;">Changes are saved automatically.</p>
+            
+            <div id="adminMenuContainer" style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+                <!-- Admin items injected here -->
+            </div>
+            
+            <button id="addMenuItemBtn" class="btn" style="width: 100%; border: 2px dashed #ccc; background: transparent; color: #666; padding: 15px; border-radius: 8px; margin-bottom: 30px;">+ Add New Menu Item</button>
+
+            <h3 style="margin-bottom: 15px; border-top: 1px solid #ddd; padding-top: 20px;">Recent Orders</h3>
+            <div id="adminOrdersContainer" style="max-height: 300px; overflow-y: auto;">
+                <p>Loading orders...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close-btn" id="closeProfile">&times;</span>
+            <h2 style="font-size: 2rem; margin-bottom: 20px; text-align: center;">My Account</h2>
+            
+            <div class="form-group">
+                <label for="profileName">Full Name</label>
+                <input type="text" id="profileName" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="profilePhone">Phone Number</label>
+                <input type="tel" id="profilePhone" disabled style="background: #f1f1f1; cursor: not-allowed; color: #666;" placeholder="Linked phone number">
+            </div>
+            
+            <div class="form-group">
+                <label for="profileAddress">Delivery Address</label>
+                <textarea id="profileAddress" rows="3" placeholder="Enter your default delivery address"></textarea>
+            </div>
+            
+            <button id="saveProfileBtn" class="btn primary-btn full-width" style="margin-top: 10px;">Save Changes</button>
+            <button id="logoutBtn" class="btn full-width" style="margin-top: 15px; border: 1px solid #ff4757; color: #ff4757; background: transparent;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="max-width: 420px; padding: 30px;">
+            <span class="close-btn" id="closeLogin" style="font-size: 1.5rem; top: 15px; right: 20px;">&times;</span>
+            <h2 style="font-size: 1.8rem; margin-bottom: 24px; color: var(--text-main); font-weight: 500; text-align: left;">Login</h2>
+            
+            <!-- Google Login -->
+            <button id="googleLoginBtn" class="btn full-width google-btn" style="background: white; border: 1px solid var(--border); color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.05rem; padding: 14px; border-radius: 8px; font-weight: 400; cursor: pointer; transition: background 0.2s;">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Continue with Google
+            </button>
+            <p style="text-align: left; font-size: 0.85rem; color: var(--text-muted); margin-top: 25px; line-height: 1.5;">
+                By continuing, you agree to our <a href="#" style="color: var(--text-main); text-decoration: none;">Terms of Service</a> & <a href="#" style="color: var(--text-main); text-decoration: none;">Privacy Policy</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeCart">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items injected via JS -->
+            </div>
+            <div class="cart-summary">
+                <h3>Total: ₹<span id="cartTotal">0</span></h3>
+            </div>
+            
+            <form id="checkoutForm" class="checkout-form">
+                <h3>Checkout Details</h3>
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" pattern="[0-9]{10}" title="10 digit phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="pickupTime">Pickup Time *</label>
+                    <input type="time" id="pickupTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address</label>
+                    <textarea id="deliveryAddress" rows="2" placeholder="Where should we deliver?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Special Instructions</label>
+                    <textarea id="notes" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content text-center">
+            <span class="close-btn" id="closeConfirmation">&times;</span>
+            <h2>Order Placed Successfully! 🎉</h2>
+            <p>Thank you for choosing Padma Home Food.</p>
+            <p>We've opened WhatsApp to send your order details.</p>
+            <p style="font-size: 1.1rem; font-weight: 500; margin-top: 15px; color: var(--primary);">Please call <a href="tel:9666817773" style="color: inherit;">+91 9666817773</a> to confirm your order.</p>
+            <button id="backToHome" class="btn primary-btn mt-4">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Bottom Sticky Cart Bar -->
+    <div id="bottomCartBar" class="bottom-cart-bar">
+        <div class="bottom-cart-content container">
+            <div class="bottom-cart-info">
+                <span id="bottomCartCount" class="bottom-cart-count">0 ITEMS</span>
+                <span style="margin: 0 10px;">|</span>
+                <span id="bottomCartTotal" class="bottom-cart-total">₹0</span>
+            </div>
+            <button id="bottomCartBtn" class="bottom-cart-btn">View Cart 🛒</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+

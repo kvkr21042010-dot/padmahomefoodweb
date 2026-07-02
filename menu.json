@@ -1,0 +1,9 @@
+[
+  { "id": 1, "name": "Veg Meals", "price": 120, "category": "Meals", "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=80" },
+  { "id": 2, "name": "Chicken Biryani", "price": 220, "category": "Meals", "image": "https://images.unsplash.com/photo-1589302168068-964664d93cb0?auto=format&fit=crop&w=500&q=80" },
+  { "id": 3, "name": "Mutton Biryani", "price": 280, "category": "Meals", "image": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=500&q=80" },
+  { "id": 4, "name": "Samosa", "price": 20, "category": "Snacks", "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" },
+  { "id": 5, "name": "Mirchi Bajji", "price": 30, "category": "Snacks", "image": "https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=500&q=80" },
+  { "id": 6, "name": "Water", "price": 20, "category": "Drinks", "image": "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=500&q=80" },
+  { "id": 7, "name": "Coke", "price": 40, "category": "Drinks", "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" }
+]
